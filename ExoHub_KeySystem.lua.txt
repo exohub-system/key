@@ -1,0 +1,356 @@
+-- ╔═══════════════════════════════════╗
+--   EXO HUB | Key System
+--   discord.gg/6QzV9pTWs
+-- ╚═══════════════════════════════════╝
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local lp = Players.LocalPlayer
+
+-- // CONFIG — change these whenever u want
+local VALID_KEY = "EXOHUB-67"
+local TITLE     = "EXO HUB"
+local DISCORD   = "discord.gg/6QzV9pTWs"
+
+-- // This runs YOUR actual script after key is accepted
+local function onKeyAccepted()
+    -- ══════════════════════════════════════════
+    --  PUT YOUR SCRIPT HERE
+    --  Everything below only runs if key is correct
+    -- ══════════════════════════════════════════
+    print("[EXO HUB] Key accepted! Loading scripts...")
+
+    -- example: load your fly script, anti die, etc
+    -- loadstring(game:HttpGet("your script url"))()
+end
+
+-- ══════════════════════════════════════════
+--  KEY SYSTEM GUI
+-- ══════════════════════════════════════════
+
+if lp.PlayerGui:FindFirstChild("ExoKeyUI") then
+    lp.PlayerGui.ExoKeyUI:Destroy()
+end
+
+local SG = Instance.new("ScreenGui")
+SG.Name = "ExoKeyUI"
+SG.ResetOnSpawn = false
+SG.DisplayOrder = 9999
+SG.IgnoreGuiInset = true
+SG.Parent = lp.PlayerGui
+
+-- // BLUR BACKDROP
+local backdrop = Instance.new("Frame")
+backdrop.Size = UDim2.new(1, 0, 1, 0)
+backdrop.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+backdrop.BackgroundTransparency = 0.45
+backdrop.BorderSizePixel = 0
+backdrop.ZIndex = 1
+backdrop.Parent = SG
+
+-- // MAIN CARD
+local card = Instance.new("Frame")
+card.Size = UDim2.new(0, 340, 0, 280)
+card.AnchorPoint = Vector2.new(0.5, 0.5)
+card.Position = UDim2.new(0.5, 0, 0.5, 0)
+card.BackgroundColor3 = Color3.fromRGB(7, 5, 16)
+card.BorderSizePixel = 0
+card.ZIndex = 2
+card.Parent = SG
+Instance.new("UICorner", card).CornerRadius = UDim.new(0, 16)
+
+local cardStroke = Instance.new("UIStroke")
+cardStroke.Color = Color3.fromRGB(120, 60, 255)
+cardStroke.Thickness = 1.5
+cardStroke.Transparency = 0.2
+cardStroke.Parent = card
+
+-- inner gradient
+local cardGrad = Instance.new("UIGradient")
+cardGrad.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0,   Color3.fromRGB(18, 8, 40)),
+    ColorSequenceKeypoint.new(0.6, Color3.fromRGB(7, 5, 16)),
+    ColorSequenceKeypoint.new(1,   Color3.fromRGB(4, 2, 10)),
+})
+cardGrad.Rotation = 135
+cardGrad.Parent = card
+
+-- // GLOW behind card
+local glow = Instance.new("Frame")
+glow.Size = UDim2.new(0, 360, 0, 300)
+glow.AnchorPoint = Vector2.new(0.5, 0.5)
+glow.Position = UDim2.new(0.5, 0, 0.5, 0)
+glow.BackgroundColor3 = Color3.fromRGB(120, 60, 255)
+glow.BackgroundTransparency = 0.88
+glow.BorderSizePixel = 0
+glow.ZIndex = 1
+glow.Parent = SG
+Instance.new("UICorner", glow).CornerRadius = UDim.new(0, 22)
+
+-- // TOP ACCENT LINE
+local topBar = Instance.new("Frame")
+topBar.Size = UDim2.new(1, 0, 0, 3)
+topBar.BackgroundColor3 = Color3.fromRGB(140, 70, 255)
+topBar.BorderSizePixel = 0
+topBar.ZIndex = 3
+topBar.Parent = card
+Instance.new("UICorner", topBar).CornerRadius = UDim.new(0, 16)
+local topGrad = Instance.new("UIGradient")
+topGrad.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0,   Color3.fromRGB(0,0,0)),
+    ColorSequenceKeypoint.new(0.3, Color3.fromRGB(120,60,255)),
+    ColorSequenceKeypoint.new(0.7, Color3.fromRGB(200,140,255)),
+    ColorSequenceKeypoint.new(1,   Color3.fromRGB(0,0,0)),
+})
+topGrad.Parent = topBar
+
+-- // ICON
+local iconBg = Instance.new("Frame")
+iconBg.Size = UDim2.new(0, 52, 0, 52)
+iconBg.AnchorPoint = Vector2.new(0.5, 0)
+iconBg.Position = UDim2.new(0.5, 0, 0, 20)
+iconBg.BackgroundColor3 = Color3.fromRGB(120, 60, 255)
+iconBg.BackgroundTransparency = 0.6
+iconBg.BorderSizePixel = 0
+iconBg.ZIndex = 3
+iconBg.Parent = card
+Instance.new("UICorner", iconBg).CornerRadius = UDim.new(0, 14)
+Instance.new("UIStroke", iconBg).Color = Color3.fromRGB(180, 120, 255)
+
+local iconLbl = Instance.new("TextLabel")
+iconLbl.Size = UDim2.new(1, 0, 1, 0)
+iconLbl.BackgroundTransparency = 1
+iconLbl.Text = "🔑"
+iconLbl.TextSize = 24
+iconLbl.Font = Enum.Font.GothamBold
+iconLbl.ZIndex = 3
+iconLbl.Parent = iconBg
+
+-- // TITLE
+local titleLbl = Instance.new("TextLabel")
+titleLbl.Size = UDim2.new(1, 0, 0, 28)
+titleLbl.Position = UDim2.new(0, 0, 0, 80)
+titleLbl.BackgroundTransparency = 1
+titleLbl.Text = TITLE
+titleLbl.Font = Enum.Font.GothamBlack
+titleLbl.TextSize = 22
+titleLbl.TextXAlignment = Enum.TextXAlignment.Center
+titleLbl.ZIndex = 3
+titleLbl.Parent = card
+local tGrad = Instance.new("UIGradient")
+tGrad.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0,   Color3.fromRGB(160, 100, 255)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 255, 255)),
+    ColorSequenceKeypoint.new(1,   Color3.fromRGB(120, 60, 240)),
+})
+tGrad.Rotation = 90
+tGrad.Parent = titleLbl
+
+-- // SUBTITLE
+local subLbl = Instance.new("TextLabel")
+subLbl.Size = UDim2.new(1, 0, 0, 16)
+subLbl.Position = UDim2.new(0, 0, 0, 110)
+subLbl.BackgroundTransparency = 1
+subLbl.Text = "Enter your key to continue"
+subLbl.Font = Enum.Font.Gotham
+subLbl.TextSize = 12
+subLbl.TextColor3 = Color3.fromRGB(140, 100, 200)
+subLbl.TextXAlignment = Enum.TextXAlignment.Center
+subLbl.ZIndex = 3
+subLbl.Parent = card
+
+-- // KEY INPUT BOX
+local inputContainer = Instance.new("Frame")
+inputContainer.Size = UDim2.new(1, -40, 0, 44)
+inputContainer.Position = UDim2.new(0, 20, 0, 138)
+inputContainer.BackgroundColor3 = Color3.fromRGB(12, 8, 28)
+inputContainer.BorderSizePixel = 0
+inputContainer.ZIndex = 3
+inputContainer.Parent = card
+Instance.new("UICorner", inputContainer).CornerRadius = UDim.new(0, 10)
+local inputStroke = Instance.new("UIStroke")
+inputStroke.Color = Color3.fromRGB(80, 40, 160)
+inputStroke.Thickness = 1
+inputStroke.Parent = inputContainer
+
+local inputBox = Instance.new("TextBox")
+inputBox.Size = UDim2.new(1, -20, 1, 0)
+inputBox.Position = UDim2.new(0, 10, 0, 0)
+inputBox.BackgroundTransparency = 1
+inputBox.PlaceholderText = "Enter key here..."
+inputBox.PlaceholderColor3 = Color3.fromRGB(80, 55, 130)
+inputBox.Text = ""
+inputBox.TextColor3 = Color3.fromRGB(210, 190, 255)
+inputBox.Font = Enum.Font.GothamBold
+inputBox.TextSize = 14
+inputBox.ClearTextOnFocus = false
+inputBox.ZIndex = 4
+inputBox.Parent = inputContainer
+
+-- focus glow
+inputBox.Focused:Connect(function()
+    TweenService:Create(inputStroke, TweenInfo.new(0.2), {
+        Color = Color3.fromRGB(160, 80, 255),
+        Thickness = 1.5
+    }):Play()
+end)
+inputBox.FocusLost:Connect(function()
+    TweenService:Create(inputStroke, TweenInfo.new(0.25), {
+        Color = Color3.fromRGB(80, 40, 160),
+        Thickness = 1
+    }):Play()
+end)
+
+-- // FEEDBACK LABEL (wrong key message)
+local feedbackLbl = Instance.new("TextLabel")
+feedbackLbl.Size = UDim2.new(1, -40, 0, 16)
+feedbackLbl.Position = UDim2.new(0, 20, 0, 188)
+feedbackLbl.BackgroundTransparency = 1
+feedbackLbl.Text = ""
+feedbackLbl.Font = Enum.Font.GothamBold
+feedbackLbl.TextSize = 11
+feedbackLbl.TextColor3 = Color3.fromRGB(255, 80, 80)
+feedbackLbl.TextXAlignment = Enum.TextXAlignment.Center
+feedbackLbl.ZIndex = 3
+feedbackLbl.Parent = card
+
+-- // SUBMIT BUTTON
+local submitBtn = Instance.new("TextButton")
+submitBtn.Size = UDim2.new(1, -40, 0, 42)
+submitBtn.Position = UDim2.new(0, 20, 0, 210)
+submitBtn.BackgroundColor3 = Color3.fromRGB(120, 60, 255)
+submitBtn.Text = "UNLOCK"
+submitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+submitBtn.Font = Enum.Font.GothamBlack
+submitBtn.TextSize = 14
+submitBtn.BorderSizePixel = 0
+submitBtn.ZIndex = 3
+submitBtn.Parent = card
+Instance.new("UICorner", submitBtn).CornerRadius = UDim.new(0, 10)
+local btnGrad = Instance.new("UIGradient")
+btnGrad.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(160, 90, 255)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(80, 30, 200)),
+})
+btnGrad.Rotation = 135
+btnGrad.Parent = submitBtn
+
+-- hover fx
+submitBtn.MouseEnter:Connect(function()
+    TweenService:Create(submitBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(160, 90, 255)}):Play()
+end)
+submitBtn.MouseLeave:Connect(function()
+    TweenService:Create(submitBtn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(120, 60, 255)}):Play()
+end)
+
+-- // DISCORD WATERMARK
+local discordLbl = Instance.new("TextLabel")
+discordLbl.Size = UDim2.new(1, 0, 0, 16)
+discordLbl.Position = UDim2.new(0, 0, 1, -20)
+discordLbl.BackgroundTransparency = 1
+discordLbl.Text = DISCORD
+discordLbl.Font = Enum.Font.Gotham
+discordLbl.TextSize = 10
+discordLbl.TextColor3 = Color3.fromRGB(80, 50, 130)
+discordLbl.TextXAlignment = Enum.TextXAlignment.Center
+discordLbl.ZIndex = 3
+discordLbl.Parent = card
+
+-- // SUCCESS ANIMATION then destroy UI
+local function onSuccess()
+    feedbackLbl.Text = "✓ Key accepted!"
+    feedbackLbl.TextColor3 = Color3.fromRGB(100, 255, 140)
+
+    -- button turns green
+    TweenService:Create(submitBtn, TweenInfo.new(0.3), {
+        BackgroundColor3 = Color3.fromRGB(40, 200, 100)
+    }):Play()
+    submitBtn.Text = "✓ UNLOCKED"
+
+    -- card scales up slightly then fades out
+    task.wait(0.6)
+    TweenService:Create(card, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.In), {
+        Size = UDim2.new(0, 360, 0, 296),
+        Position = UDim2.new(0.5, 0, 0.5, 0),
+        BackgroundTransparency = 1,
+    }):Play()
+    TweenService:Create(backdrop, TweenInfo.new(0.4), {BackgroundTransparency = 1}):Play()
+    TweenService:Create(glow, TweenInfo.new(0.4), {BackgroundTransparency = 1}):Play()
+
+    task.wait(0.45)
+    SG:Destroy()
+    onKeyAccepted() -- 🔥 runs your actual scripts
+end
+
+-- // WRONG KEY ANIMATION (card shake)
+local function onWrongKey()
+    feedbackLbl.Text = "✗ Invalid key — try again"
+    feedbackLbl.TextColor3 = Color3.fromRGB(255, 80, 80)
+
+    -- shake card left/right
+    local origin = card.Position
+    local shakes = {-8, 8, -6, 6, -3, 3, 0}
+    for _, offset in ipairs(shakes) do
+        TweenService:Create(card, TweenInfo.new(0.05), {
+            Position = UDim2.new(origin.X.Scale, origin.X.Offset + offset, origin.Y.Scale, origin.Y.Offset)
+        }):Play()
+        task.wait(0.055)
+    end
+
+    -- flash border red
+    TweenService:Create(cardStroke, TweenInfo.new(0.15), {Color = Color3.fromRGB(255, 60, 60)}):Play()
+    task.wait(0.5)
+    TweenService:Create(cardStroke, TweenInfo.new(0.3), {Color = Color3.fromRGB(120, 60, 255)}):Play()
+
+    -- clear after 2 seconds
+    task.delay(2, function()
+        feedbackLbl.Text = ""
+    end)
+end
+
+-- // SUBMIT LOGIC
+local function checkKey()
+    local entered = inputBox.Text:gsub("%s", "") -- strip spaces
+    if entered == VALID_KEY then
+        onSuccess()
+    else
+        onWrongKey()
+    end
+end
+
+submitBtn.MouseButton1Click:Connect(checkKey)
+
+-- also submit on Enter key
+inputBox.FocusLost:Connect(function(enterPressed)
+    if enterPressed then checkKey() end
+end)
+
+-- // OPEN ANIMATION — card drops in from above
+card.Position = UDim2.new(0.5, 0, -0.3, 0)
+card.BackgroundTransparency = 1
+glow.BackgroundTransparency = 1
+backdrop.BackgroundTransparency = 1
+
+TweenService:Create(backdrop, TweenInfo.new(0.3), {BackgroundTransparency = 0.45}):Play()
+task.wait(0.1)
+TweenService:Create(card, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+    Position = UDim2.new(0.5, 0, 0.5, 0),
+    BackgroundTransparency = 0,
+}):Play()
+TweenService:Create(glow, TweenInfo.new(0.5), {BackgroundTransparency = 0.88}):Play()
+
+-- // IDLE PULSE
+local t = 0
+local animConn
+animConn = RunService.Heartbeat:Connect(function(dt)
+    if not SG.Parent then animConn:Disconnect() return end
+    t += dt
+    local pulse = (math.sin(t * 2) + 1) / 2
+    cardStroke.Transparency = 0.1 + pulse * 0.3
+    topGrad.Offset = Vector2.new(math.sin(t * 0.6) * 0.5, 0)
+    tGrad.Rotation = (t * 20) % 360
+end)
+
+print("[EXO HUB] Key System loaded | " .. DISCORD)
