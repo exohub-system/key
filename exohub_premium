@@ -23,7 +23,7 @@ local function onKeyAccepted()
     print("[EXO HUB] Key accepted! Loading scripts...")
 
     -- example: load your fly script, anti die, etc
-    -- loadstring(game:HttpGet("your script url"))()
+    -- loadstring(game:HttpGet("https://raw.githubusercontent.com/exohub-system/antidie/refs/heads/main/ExoHubUnkillable"))()
 end
 
 -- ══════════════════════════════════════════
